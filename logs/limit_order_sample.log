@@ -1,0 +1,4 @@
+2026-01-15 14:35:22 | INFO     | BinanceClient       | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.001, 'price': 50000.0}
+2026-01-15 14:35:22 | DEBUG    | BinanceClient       | Response [200]: {"orderId": 3280547999, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "x-def456", "price": "50000.00", "avgPrice": "0", "origQty": "0.001", "executedQty": "0", "type": "LIMIT", "side": "SELL", "timeInForce": "GTC"}
+2026-01-15 14:35:22 | INFO     | BinanceClient       | Order placed: orderId=3280547999 status=NEW
+2026-01-15 14:35:22 | INFO     | OrderManager        | LIMIT order success | orderId=3280547999 status=NEW

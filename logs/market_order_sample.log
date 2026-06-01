@@ -1,0 +1,4 @@
+2026-01-15 14:32:01 | INFO     | BinanceClient       | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-01-15 14:32:01 | DEBUG    | BinanceClient       | Response [200]: {"orderId": 3280547892, "symbol": "BTCUSDT", "status": "FILLED", "clientOrderId": "x-abc123", "price": "0", "avgPrice": "43250.10", "origQty": "0.001", "executedQty": "0.001", "type": "MARKET", "side": "BUY"}
+2026-01-15 14:32:01 | INFO     | BinanceClient       | Order placed: orderId=3280547892 status=FILLED
+2026-01-15 14:32:01 | INFO     | OrderManager        | MARKET order success | orderId=3280547892 status=FILLED executedQty=0.001
