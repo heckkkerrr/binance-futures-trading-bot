@@ -3,12 +3,10 @@ from bot.client import BinanceTestnetClient
 from bot.orders import OrderManager
 from bot.validators import OrderValidator, ValidationError
 
-BANNER = """
-╔══════════════════════════════════════════════╗
-║     🚀  Binance Futures Testnet Bot          ║
-║         USDT-M Perpetuals — Testnet          ║
-╚══════════════════════════════════════════════╝
-"""
+BANNER = """------------------------------------------------
+* Binance Futures Testnet Trading Bot     *
+* USDT-M Perpetuals Framework         *
+------------------------------------------------"""
 
 def print_section(title: str):
     click.echo("\n" + "="*48)
@@ -16,16 +14,16 @@ def print_section(title: str):
     click.echo("="*48)
 
 def print_result(result):
-    print_section("📊 ORDER RESPONSE")
+    print_section("ORDER RESPONSE")
     click.echo(f"  Order ID     : {result.order_id}")
     click.echo(f"  Status       : {result.status}")
     click.echo(f"  Executed Qty : {result.executed_qty}")
     click.echo(f"  Avg Price    : {result.avg_price}")
     click.echo("="*48)
     if result.success:
-        click.echo("\n  ✅  Order placed successfully!\n")
+        click.echo("\n  [SUCCESS] Order placed successfully!\n")
     else:
-        click.echo(f"\n  ❌  Order failed: {result.error_message}\n")
+        click.echo(f"\n  [FAILURE] Order failed: {result.error_message}\n")
 
 @click.group()
 def cli():
@@ -46,7 +44,7 @@ def cli():
               help="Stop trigger price (required for STOP_LIMIT)")
 def place_order(symbol, side, order_type, qty, price, stop_price):
     """Place a futures order on Binance Testnet."""
-    print_section("📋 ORDER REQUEST SUMMARY")
+    print_section("ORDER REQUEST SUMMARY")
     click.echo(f"  Symbol     : {symbol.upper()}")
     click.echo(f"  Side       : {side.upper()}")
     click.echo(f"  Type       : {order_type.upper()}")
@@ -61,7 +59,7 @@ def place_order(symbol, side, order_type, qty, price, stop_price):
             quantity=qty, price=price, stop_price=stop_price
         )
     except ValidationError as e:
-        click.echo(f"\n  ❌  Validation failed:\n  {e}\n")
+        click.echo(f"\n  [ERROR] Validation failed:\n  {e}\n")
         return
 
     client = BinanceTestnetClient()
@@ -98,7 +96,7 @@ def open_orders(symbol):
                 f"status={o.get('status')}"
             )
     except Exception as e:
-        click.echo(f"\n  ❌  Error: {e}\n")
+        click.echo(f"\n  [ERROR] Fetching open orders failed: {e}\n")
 
 @cli.command("account")
 def account():
@@ -111,7 +109,7 @@ def account():
         click.echo(f"  Available Balance    : {info.get('availableBalance')} USDT")
         click.echo(f"  Total Unrealized PnL : {info.get('totalUnrealizedProfit')} USDT\n")
     except Exception as e:
-        click.echo(f"\n  ❌  Error fetching account: {e}\n")
+        click.echo(f"\n  [ERROR] Fetching account failed: {e}\n")
 
 if __name__ == "__main__":
     cli()
